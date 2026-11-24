@@ -39,28 +39,42 @@ class _NewExpenseState extends State<NewExpense> {
       _selectedDate = pickedDate;
     });
   }
-  void _submitExpenseData(){
+
+  void _submitExpenseData() {
     final enteredAmount = double.tryParse(_amountController.text);
-    final amountInvalid = enteredAmount == null || enteredAmount <=0;
-
-    if(_titleController.text.trim().isEmpty || amountInvalid || _selectedDate == null)
-    {
-        showDialog(context: (context), builder: (ctx) => AlertDialog(
+    final amountIsInvalid = enteredAmount == null || enteredAmount <= 0;
+    if (_titleController.text.trim().isEmpty ||
+        amountIsInvalid ||
+        _selectedDate == null) {
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
           title: const Text("Invalid Input"),
-          content: const Text("Please make sure to put in a valid title, price, and date"),
+          content: const Text(
+            "Please make sure to put in a valid title, price, and date",
+          ),
           actions: [
-            TextButton(onPressed: (){}, child: Text("Okay"))
-          ]
-        ));
-        return;
+            TextButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+              },
+              child: Text("Okay!"),
+            ),
+          ],
+        ),
+      );
+      return;
     }
-
-    widget.onAddExpense(Expense(title: _titleController.text,
-    amount: enteredAmount,
-    date: _selectedDate!, 
-    category: _selectedCategory)
+    //Save the stuff
+    widget.onAddExpense(
+      Expense(
+        title: _titleController.text,
+        amount: enteredAmount,
+        date: _selectedDate!,
+        category: _selectedCategory,
+      ),
     );
-
+    Navigator.pop(context);
   }
 
   @override

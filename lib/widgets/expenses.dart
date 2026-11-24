@@ -3,26 +3,33 @@ import 'package:expense_tracker/models/expense.dart';
 import 'package:expense_tracker/widgets/new_expense.dart';
 import 'package:flutter/material.dart';
 
-class Expenses extends StatefulWidget{
+class Expenses extends StatefulWidget {
   const Expenses({super.key});
-  
+
   @override
   State<Expenses> createState() {
     return _ExpensesState();
   }
 }
 
-//expenses
 class _ExpensesState extends State<Expenses> {
-  void _addExpense(Expense expense){
+  void _addExpense(Expense expense) {
     setState(() {
       _registeredExpenses.add(expense);
     });
   }
 
-void _openAddExpenseOverlay(){
-  showModalBottomSheet(context: context, builder: (ctx) => NewExpense(onAddExpense: _addExpense));
-    
+  void _removeExpense(Expense expense) {
+    setState(() {
+      _registeredExpenses.remove(expense);
+    });
+  }
+
+  void _openAddExpenseOverlay() {
+    showModalBottomSheet(
+      context: context,
+      builder: (ctx) => NewExpense(onAddExpense: _addExpense),
+    );
   }
 
   final List<Expense> _registeredExpenses = [
@@ -48,15 +55,24 @@ void _openAddExpenseOverlay(){
 
   @override
   Widget build(BuildContext context) {
-    
-//...
     return Scaffold(
-      appBar: AppBar(title:Text("Expense Tracker"), actions:[IconButton(onPressed: (){_openAddExpenseOverlay();},icon: const Icon(Icons.add),)]),
-      body:Column(
+      appBar: AppBar(
+        title: Text("Expense Tracker"),
+        actions: [
+          IconButton(icon: Icon(Icons.add), onPressed: _openAddExpenseOverlay),
+        ],
+      ),
+      body: Column(
         children: [
           Text("Chart Here..."),
-        Expanded(child: ExpensesList(expenses:_registeredExpenses))],
-      )
+          Expanded(
+            child: ExpensesList(
+              onRemoveExpense: _removeExpense,
+              expenses: _registeredExpenses,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
