@@ -11,11 +11,21 @@ class ExpensesList extends StatelessWidget {
     return ListView.builder(
       itemCount: expenses.length,
       itemBuilder: (ctx, index) => Dismissible(
-        onDismissed: (direction){
+        key: ValueKey(expenses[index]),
+
+        background: Container(
+          color: Theme.of(context).colorScheme.error.withValues(
+            alpha: 0.75,
+          ),
+          margin: Theme.of(context).cardTheme.margin,
+        ),
+
+        onDismissed: (direction) {
           onRemoveExpense(expenses[index]);
         },
-        key:ValueKey(expenses[index]),
-        child: ExpenseItem(expense: expenses[index])),
+
+        child: ExpenseItem(expense: expenses[index]),
+      ),
     );
   }
 }
